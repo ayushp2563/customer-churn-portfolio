@@ -8,7 +8,7 @@ from pathlib import Path
 
 from churn_portfolio import __version__
 from churn_portfolio.ab_test import run_ab_analysis
-from churn_portfolio.data import DATA_SOURCE_DOC, DEFAULT_URL, download_churn_csv, load_churn_data
+from churn_portfolio.data import DEFAULT_URL, download_churn_csv, load_churn_data
 from churn_portfolio.eda import run_eda
 from churn_portfolio.train import run_training_pipeline
 
