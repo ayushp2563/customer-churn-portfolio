@@ -1,6 +1,10 @@
 # Customer churn prediction & retention A/B test
 
+[![CI](https://github.com/ayushp2563/customer-churn-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ayushp2563/customer-churn-portfolio/actions/workflows/ci.yml)
+
 Portfolio-style Python project for junior **Data Scientist / ML Developer** interviews: supervised churn modeling on public Telco data, plus a separate simulated retention-offer **A/B test** with power analysis and inference.
+
+**Repository:** https://github.com/ayushp2563/customer-churn-portfolio
 
 This is an **educational** codebase—not a production deployment. Metrics below come from running the pipeline locally (`seed=42`).
 
@@ -76,10 +80,17 @@ Generated under `reports/`:
 - `churn_balance.png`, `tenure_by_churn.png`, `monthly_charges_by_churn.png`, `churn_by_contract.png`
 - `roc_curve_gradient_boosting.png`, `feature_importance_gradient_boosting.png`
 
+## Documentation
+
+- [Project guide](docs/PROJECT_GUIDE.md) — Module map, pipelines, interview talking points
+- [Data source & license](data/DATA_SOURCE.md)
+- [Contributing](CONTRIBUTING.md)
+
 ## Project layout
 
 ```
 data/                 # Downloaded CSV + DATA_SOURCE.md
+docs/                 # Extended documentation
 reports/              # Figures and JSON summaries (gitignored artifacts)
 src/churn_portfolio/  # Importable modules (data, eda, preprocess, train, metrics, ab_test, cli)
 tests/                # pytest unit tests
@@ -92,8 +103,8 @@ Makefile              # Convenience targets
 Requires Python **3.10+**.
 
 ```bash
-git clone <your-repo-url>
-cd <repo>
+git clone https://github.com/ayushp2563/customer-churn-portfolio.git
+cd customer-churn-portfolio
 python3 -m venv .venv          # if needed: sudo apt install python3-venv
 source .venv/bin/activate
 pip install -U pip
