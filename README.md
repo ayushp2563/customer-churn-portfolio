@@ -1,8 +1,8 @@
-# Customer churn prediction & retention A/B test
-
-[![CI](https://github.com/ayushp2563/customer-churn-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/ayushp2563/customer-churn-portfolio/actions/workflows/ci.yml)
+# Customer Churn Prediction and A/B Test Analysis (simulated A/B test)
 
 Portfolio-style Python project for junior **Data Scientist / ML Developer** interviews: supervised churn modeling on public Telco data, plus a separate simulated retention-offer **A/B test** with power analysis and inference.
+
+Personal project built with AI coding tools (Cursor), reviewed and tested by Ayush.
 
 **Repository:** https://github.com/ayushp2563/customer-churn-portfolio
 
@@ -33,7 +33,7 @@ After cleaning (drop rows with invalid `TotalCharges`, binary `Churn`), **7,032*
 - **Models** — Logistic regression (balanced), random forest, gradient boosting.
 - **Evaluation** — Stratified **5-fold CV** on the training split (80%); **20% holdout** for final metrics. Report ROC-AUC, precision/recall/F1 at 0.5 threshold; **bootstrap 95% CIs** for AUC; **paired bootstrap** significance test between the top two CV models; **F1 threshold tuning** on train; **feature importances** (Gini or permutation).
 
-### A/B module (`ab_test.py`)
+### Simulated retention A/B module (`ab_test.py`)
 
 - Normal-approximation **power / sample-size** per arm for a two-proportion test.
 - **Simulated** control vs treatment retention (`numpy` RNG, fixed seed).
@@ -75,7 +75,7 @@ Lowering the threshold trades precision for recall—reasonable if outreach cost
 
 ### Charts
 
-Generated under `reports/`:
+Generated under `reports/`. EDA charts and the feature-importance chart use Seaborn:
 
 - `churn_balance.png`, `tenure_by_churn.png`, `monthly_charges_by_churn.png`, `churn_by_contract.png`
 - `roc_curve_gradient_boosting.png`, `feature_importance_gradient_boosting.png`
@@ -94,7 +94,7 @@ docs/                 # Extended documentation
 reports/              # Figures and JSON summaries (gitignored artifacts)
 src/churn_portfolio/  # Importable modules (data, eda, preprocess, train, metrics, ab_test, cli)
 tests/                # pytest unit tests
-.github/workflows/    # CI running pytest
+.github/workflows/    # project-level GitHub Actions CI running pytest
 Makefile              # Convenience targets
 ```
 
@@ -110,7 +110,7 @@ source .venv/bin/activate
 pip install -U pip
 pip install -e ".[dev]"
 
-# Full pipeline: download → EDA → train → A/B
+# Full pipeline: download → EDA → train → simulated A/B
 python -m churn_portfolio.cli all --seed 42
 
 # Or individually
@@ -124,10 +124,9 @@ pytest -q tests/
 
 Without a venv: `pip install -e ".[dev]"` and use `python3 -m churn_portfolio.cli ...`.
 
-## Tests & CI
+## Tests
 
-- `pytest` covers data cleaning, metrics/bootstrap helpers, and A/B utilities.
-- GitHub Actions workflow `.github/workflows/ci.yml` installs the package and runs tests on push/PR.
+8 pytest tests cover data cleaning, metrics/bootstrap helpers, and simulated A/B utilities, with project-level GitHub Actions CI running pytest.
 
 ## Limitations (honest scope for interviews)
 
@@ -143,4 +142,4 @@ Without a venv: `pip install -e ".[dev]"` and use `python3 -m churn_portfolio.cl
 
 ## License
 
-Project code: MIT — Copyright (c) 2025 Ayush Prajapati (see `LICENSE`). Churn dataset: Apache 2.0 per IBM repository.
+Project code: MIT — Copyright (c) 2026 Ayush Prajapati (see `LICENSE`). Churn dataset: Apache 2.0 per IBM repository.
