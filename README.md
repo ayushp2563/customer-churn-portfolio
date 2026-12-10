@@ -137,6 +137,10 @@ Without a venv: `pip install -e ".[dev]"` and use `python3 -m churn_portfolio.cl
 - **A/B data is simulated** — Illustrates power and inference; real experiments need assignment randomization, SRM checks, and multiple-testing discipline.
 - **No API or batch scoring** — Batch CLI only; suitable for portfolio discussion, not deployment.
 
+## Author
+
+**Ayush Prajapati**
+
 ## License
 
-Project code: MIT (see `LICENSE`). Churn dataset: Apache 2.0 per IBM repository.
+Project code: MIT — Copyright (c) 2025 Ayush Prajapati (see `LICENSE`). Churn dataset: Apache 2.0 per IBM repository.

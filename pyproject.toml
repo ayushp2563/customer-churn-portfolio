@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "churn-portfolio"
 version = "0.1.0"
 description = "Customer churn modeling and retention A/B test analysis (portfolio project)"
+authors = [{ name = "Ayush Prajapati" }]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

@@ -1,5 +1,7 @@
 # Project guide
 
+_Author: Ayush Prajapati_
+
 This document complements the [README](../README.md) with module boundaries, execution flow, and talking points for technical interviews.
 
 ## Goals
