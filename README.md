@@ -2,7 +2,7 @@
 
 Portfolio-style Python project for junior **Data Scientist / ML Developer** interviews: supervised churn modeling on public Telco data, plus a separate simulated retention-offer **A/B test** with power analysis and inference.
 
-Personal project built with AI coding tools (Cursor), reviewed and tested by Ayush.
+Personal project built with AI coding tools (Cursor); I reviewed and tested the code and results myself.
 
 **Repository:** https://github.com/ayushp2563/customer-churn-portfolio
 
